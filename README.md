@@ -4,7 +4,7 @@ Dashboard interativo para análise e detecção de fraudes em anúncios de cartu
 
 ## 🚀 Como Executar
 
-### 1. Instalar Dependências
+### 1. Instalar Dependências refusing
 
 ```bash
 pip install -r requirements.txt
@@ -27,22 +27,26 @@ streamlit run app.py --server.port 8502 --theme.base "dark"
 ## 📁 Estrutura de Arquivos
 
 ```
-deploy/
+Sprint4/
 ├── app.py                    # Dashboard principal (página inicial)
 ├── utils.py                   # Funções utilitárias compartilhadas
 ├── pages/                     # Páginas adicionais do dashboard
 │   ├── 2_Investigacao_de_Anuncios.py
 │   ├── 3_Analise_de_Vendedores.py
 │   └── 4_Rede_de_Fraude.py
+├── data/                      # Datasets e features
+│   ├── final_grafo/
+│   ├── datasets_scores/
+│   └── features/
 ├── logo/                      # Assets visuais
 │   └── 480px-HP_logo_2012.svg.png
-└── requirements.txt           # Dependências Python
+└── requirements.txt           # D后ncies Python
 ```
 
 ## 📊 Funcionalidades
 
 ### 📊 Dashboard Geral (app.py)
-- **Métricas de alto nível:** Total de anúncios, suspeitos, vendedores
+- **Métricas de alto nível:** Total de anúncios, suspe阩, vendedores
 - **Análise de riscos:** Distribuição por categoria (Baixo, Médio, Alto, Crítico)
 - **Visualizações:** Gráficos interativos de distribuição de scores
 - **Análise de preços:** Relação entre preços e suspeita de fraude
@@ -58,17 +62,12 @@ deploy/
 - **Métricas agregadas:** Taxa de suspeita por vendedor
 - **Análise comportamental:** Padrões de comportamento
 
-### 🕸️ Rede de Fraude
-- **Análise de comunidades:** Clusters de vendedores
-- **Métricas de rede:** Centralidade, PageRank
-- **Visualizações:** Grafo de conexões suspeitas
-
 ## 📋 Pré-requisitos
 
 1. **Python 3.8+** instalado
 2. **Dataset processado:** Os arquivos de dados devem estar em:
-   - `../data/script_7_grafo/final_grafo/dataset_final_com_grafo.csv`
-   - `../data/script_7_grafo/datasets_scores/dataset_com_scores_hibridos.csv` (opcional)
+   - `data/final_grafo/dataset_final_com_grafo.csv`
+   - `data/datasets_scores/dataset_com_scores_hibridos.csv` (opcional)
 3. **Dependências** instaladas via `requirements.txt`
 
 ## 🔧 Dados Necessários
@@ -76,7 +75,7 @@ deploy/
 O dashboard carrega dados da seguinte estrutura:
 
 ```
-../data/script_7_grafo/
+data/
 ├── final_grafo/
 │   └── dataset_final_com_grafo.csv        # Dataset principal
 ├── datasets_scores/
@@ -94,8 +93,6 @@ O dashboard carrega dados da seguinte estrutura:
 - `is_fraud_suspect_v2`: Flag de suspeita (0/1)
 - `preco_atual`: Preço atual do produto
 - `diferenca_preco_perc`: Diferença percentual do preço
-- `grafo_comunidade_id`: ID da comunidade no grafo
-- `grafo_taxa_suspeita_comunidade`: Taxa de suspeita da comunidade
 - `power_seller_status`: Status do vendedor
 - `flag_*`: Flags de fraude específicas
 - `link_anuncio`: URL do anúncio
@@ -108,11 +105,6 @@ O dashboard combina scores heurísticos com ML para maior precisão:
 - **ML Score:** Predição do modelo de Machine Learning (50%)
 - **Score Híbrido:** Combinação ponderada dos dois
 
-### Análise de Grafo
-- **Detecção de Comunidades:** Identifica grupos de vendedores suspeitos
-- **Métricas de Centralidade:** PageRank, Betweenness, Closeness
-- **Análise de Rede:** Visualiza conexões e padrões ocultos
-
 ### Configuração de Thresholds
 - Thresholds configuráveis para heurística, ML e híbrido
 - Análise de impacto de diferentes thresholds
@@ -121,9 +113,9 @@ O dashboard combina scores heurísticos com ML para maior precisão:
 ## 🚨 Solução de Problemas
 
 ### Erro: "Dataset não encontrado"
-- Verifique se os arquivos de dados existem em `../data/script_7_grafo/`
+- Verifique se os arquivos de dados existem em `data/final_grafo/`
 - Execute o pipeline de processamento de dados completo
-- O dashboard irá carregar dados de exemplo se o dataset não for encontrado
+- O dashboard irá caremitir dados de exemplo se o dataset não for encontrado
 
 ### Erro: "ModuleNotFoundError"
 ```bash
@@ -184,5 +176,3 @@ Para problemas ou dúvidas:
 **Versão:** 2.0  
 **Desenvolvido com Streamlit**  
 **2025**
-
-
